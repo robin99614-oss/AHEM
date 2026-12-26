@@ -1,0 +1,69 @@
+/* Hallmark · shape: interactive scrapbook case file · genre: playful · theme: custom (by request) · job: visit · idea: "a case file that turns out to be a love letter" · vibe: "warm, teasing, handwritten, sincere at the end"
+ * paper: #fff8f0 · accent: #76263d · display: Playfair Display · body: DM Sans · hero: a sealed envelope cover that opens · nav: slim sticky bar with progress · footer: the closing promise screen · imagery: original SVG tulips and pets · signature: tulips that lead to the letter
+ * axes: light/high-contrast-serif/warm · posture: full palette · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R3 V5 · weakest: R, the brief asks for many toys; each section keeps one idea so the letter still lands */
+/* Hallmark · waive 65 · asked: the brief pins the theme, warm ivory, Playfair and burgundy · that burgundy palette was requested by the person writing this love letter */
+/* Hallmark · waive 80 · asked: the brief requests an illustrated elephant, cat and tulips · the tulips and pets are recurring companions that carry the story */
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css' layer(base);
+
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--color-paper); --color-paper-2: var(--color-paper-2); --color-paper-3: var(--color-paper-3);
+  --color-blush: var(--color-blush); --color-rose: var(--color-rose); --color-burgundy: var(--color-burgundy); --color-burgundy-deep: var(--color-burgundy-deep);
+  --color-sage: var(--color-sage); --color-sage-light: var(--color-sage-light); --color-sun: var(--color-sun);
+  --color-ink: var(--color-ink); --color-ink-2: var(--color-ink-2); --color-muted: var(--color-muted); --color-rule: var(--color-rule);
+  --font-display: var(--font-display); --font-body: var(--font-body); --font-hand: var(--font-hand);
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  /* paper grain */
+  body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1000; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: var(--space-xs) var(--space-lg); border: 2px solid var(--color-burgundy); border-radius: var(--radius-pill); background: var(--color-burgundy); color: var(--color-paper); font-weight: 600; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .btn:hover { background: var(--color-burgundy-deep); }
+  .btn:active { transform: translateY(2px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-quiet { background: var(--color-paper); color: var(--color-burgundy); }
+  .btn-quiet:hover { background: var(--color-blush); }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs); min-width: 44px; min-height: 44px; border: 0; border-radius: var(--radius-pill); background: transparent; color: inherit; cursor: pointer; }
+  .icon-btn:hover { background: color-mix(in srgb, var(--color-rose) 25%, transparent); }
+  .icon-btn:active { transform: translateY(1px); }
+  .card { background: var(--color-paper); color: var(--color-ink); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-lg); }
+  .hand { font-family: var(--font-hand); font-size: var(--text-hand); line-height: 1.25; }
+  .title { font-size: var(--text-section); }
+  .lead { font-size: var(--text-lead); max-width: 52ch; }
+  .torn { clip-path: polygon(0 12px, 4% 4px, 9% 11px, 15% 2px, 22% 10px, 29% 3px, 37% 12px, 45% 4px, 52% 11px, 60% 2px, 68% 10px, 76% 3px, 84% 12px, 91% 4px, 96% 10px, 100% 3px, 100% 100%, 0 100%); }
+  .tape::before { content: ''; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; translate: -50% 0; rotate: -3deg; background: color-mix(in srgb, var(--color-sun) 65%, transparent); }
+  .brick { position: relative; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-xs) var(--space-md); border: 0; border-radius: 6px; color: var(--color-paper); font-weight: 700; box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--color-ink) 22%, transparent); cursor: pointer; }
+  .brick::before { content: ''; position: absolute; left: 12px; right: 12px; bottom: 100%; height: 9px; background: radial-gradient(ellipse 11px 9px at 50% 100%, var(--stud) 96%, transparent 100%) 0 0 / 30px 9px repeat-x; }
+  .range { width: 100%; height: 44px; accent-color: var(--color-burgundy); cursor: pointer; }
+  .flip { perspective: 900px; }
+  .flip > span { display: grid; height: 100%; transform-style: preserve-3d; transition: transform var(--dur-long) var(--ease-out); }
+  .flip[aria-pressed='true'] > span { transform: rotateY(180deg); }
+  .flip > span > span { grid-area: 1 / 1; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; gap: var(--space-xs); padding: var(--space-lg); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .flip > span > span:last-child { transform: rotateY(180deg); }
+  dialog.sheet { width: min(720px, 100% - 24px); max-height: min(92dvh, 920px); margin: auto; padding: 0; border: 0; background: transparent; color: var(--color-ink); overflow: visible; }
+  dialog.sheet::backdrop { background: color-mix(in srgb, var(--color-burgundy-deep) 82%, transparent); }
+}
+
+.sway { animation: sway 4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes sway { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+.trunk { animation: swing 2.4s ease-in-out infinite; transform-origin: 88px 42px; }
+@keyframes swing { 50% { transform: rotate(9deg); } }
+.tail { animation: flick 1.8s ease-in-out infinite; transform-origin: 26px 56px; }
+@keyframes flick { 50% { transform: rotate(-14deg); } }
+.walking .legs { animation: trot 0.36s ease-in-out infinite; }
+.walking .body { animation: bounce 0.36s ease-in-out infinite; }
+@keyframes trot { 50% { transform: translateX(4px); } }
+@keyframes bounce { 50% { transform: translateY(-4px); } }
+.rise { animation: rise 1.8s ease-out forwards; }
+@keyframes rise { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: var(--dx, 0) -120px; } }
+.fall { animation: fall linear forwards; }
+@keyframes fall { from { translate: 0 -10vh; rotate: 0deg; } to { translate: var(--dx) 112dvh; rotate: var(--spin); } }
+@media (prefers-reduced-motion: reduce) { .rise, .fall { display: none; } }
