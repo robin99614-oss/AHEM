@@ -24,7 +24,7 @@ const NAV = [
 ]
 
 const counter = () => {
-  const start = Date.parse(config.startDate)
+  const start = Date.parse(`${config.startDate}T00:00`) // local midnight, not UTC
   return Number.isNaN(start) ? 'Two months in' : `Day ${Math.floor((Date.now() - start) / 86_400_000) + 1}`
 }
 

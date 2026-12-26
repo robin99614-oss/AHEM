@@ -21,7 +21,7 @@ export function Final({ onLetter }: { onLetter: () => void }) {
         <h2 className="title mx-auto max-w-4xl cursor-default text-burgundy" onClick={secret}>
           To two months. And to whatever beautiful thing we build next.
         </h2>
-        <p className="lead mx-auto mt-6">Thank you for being my favourite person to talk to, laugh with, tease and love.</p>
+        <p className="lead mx-auto mt-6">{config.herName}, thank you for being my favourite person to talk to, laugh with, tease and love.</p>
         <div id="companions" aria-hidden="true" className="mt-10 flex items-end justify-center gap-3">
           <ElephantArt className="w-32" />
           <TulipArt className="sway h-24 w-14" />
@@ -46,7 +46,7 @@ export function Final({ onLetter }: { onLetter: () => void }) {
         <Modal label="Keeping you" onClose={() => setKept(false)}>
           <Confetti />
           <div className="card relative text-center">
-            <h2 className="title text-burgundy">Good. I wasn’t planning on going anywhere.</h2>
+            <h2 className="title text-burgundy">Good. I wasn’t planning on going anywhere, {config.herName}.</h2>
             <p className="hand mt-6 -rotate-2">Also, no pictures.</p>
             <form method="dialog" className="mt-8">
               <button className="btn">Back to us</button>

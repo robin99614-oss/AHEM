@@ -42,7 +42,7 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
           And somehow, you’re still stuck with me.
         </h1>
         <p className="lead mx-auto mt-5">
-          {config.herName ? `${config.herName}, ` : ''}60-ish days of questionable decisions, unnecessary teasing, accidental romance and one very excellent choice — me.
+          {config.herName}, 60-ish days of questionable decisions, unnecessary teasing, accidental romance and one very excellent choice — me.
         </p>
         <p className="hand mt-4 -rotate-2 text-burgundy">Okay, fine. Us. Definitely us.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

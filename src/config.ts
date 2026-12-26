@@ -1,8 +1,8 @@
 // Everything personal lives here. Edit, commit, push: the site redeploys itself.
 
 export const config = {
-  herName: '', // e.g. 'Aanya'. Empty = the site just says "you".
-  startDate: '', // 'YYYY-MM-DD'. Empty = the counter says "Two months in".
+  herName: 'Harini',
+  startDate: '2026-10-27', // two months on 27 December
   favouriteCharacter: 'Elise Zakaria',
 
   timeline: [
@@ -16,7 +16,7 @@ export const config = {
   galleryCaptions: ['the good one', 'you, mid-laugh', 'evidence of us', 'extremely classified'],
 
   letter: {
-    greeting: 'Hey, you.',
+    greeting: 'Hey, Harini.',
     paragraphs: [
       'Two months.',
       'It sounds like such a small amount of time when I say it out loud, but somehow, in these two months, you’ve become such an important part of my days.',
@@ -45,7 +45,7 @@ export const config = {
 
   caseFile: {
     facts: [
-      { label: 'Suspect', value: 'Her.', reveal: 'I cannot read minds like a television detective, but I’m fairly confident you’re smiling right now.' },
+      { label: 'Suspect', value: 'Harini.', reveal: 'I cannot read minds like a television detective, but I’m fairly confident you’re smiling right now.' },
       { label: 'Accomplice', value: 'Me.', reveal: 'Two months later, the biggest mystery is how you still tolerate me.' },
       { label: 'Favourite fictional person', value: 'Elise Zakaria.', reveal: 'She likes Elise Zakaria. Excellent taste, apparently. But I’m the one who gets to annoy her in real life.' },
       { label: 'Primary evidence', value: 'She chose me despite having questionable taste in fictional favourites.', reveal: 'If you were a mystery, I’d happily spend my entire life figuring you out.' },
